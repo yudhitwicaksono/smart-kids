@@ -4,6 +4,7 @@ export type IslamTopic =
   | 'malaikat'
   | 'doa-harian'
   | 'kisah-nabi'
+  | 'surat-pendek'
   | 'campuran';
 
 export interface IslamQuestion {
@@ -14,6 +15,7 @@ export interface IslamQuestion {
   answer: string;
   hint: string;
   explanation: string;
+  audio?: number; // Tambahan opsional untuk file require(...)
 }
 
 export const ISLAM_QUESTIONS: IslamQuestion[] = [
@@ -403,6 +405,68 @@ export const ISLAM_QUESTIONS: IslamQuestion[] = [
     answer: 'Nabi Muhammad SAW',
     hint: 'Nabi terakhir dan teladan seluruh umat Islam.',
     explanation: 'Sejak muda, Nabi Muhammad SAW selalu jujur dan amanah sehingga dijuluki Al-Amin.',
+  },
+
+  // === HAFALAN SURAT PENDEK (6 Soal) ===
+  {
+    id: 'sp-1',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/al-fatihah.mp3'),
+    options: ['Al-Fatihah', 'Al-Ikhlas', 'An-Nas', 'Al-Falaq'],
+    answer: 'Al-Fatihah',
+    hint: 'Surat pembuka Al-Qur’an yang selalu kita baca saat shalat.',
+    explanation: 'Al-Fatihah artinya Pembukaan dan terdiri dari 7 ayat.',
+  },
+  {
+    id: 'sp-2',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/al-ikhlas.mp3'),
+    options: ['Al-Kautsar', 'Al-Ikhlas', 'Al-Asr', 'An-Nas'],
+    answer: 'Al-Ikhlas',
+    hint: 'Diawali dengan bacaan "Qul huwallahu ahad".',
+    explanation: 'Surat Al-Ikhlas mengajarkan bahwa Allah SWT Maha Esa (Satu).',
+  },
+  {
+    id: 'sp-3',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/al-falaq.mp3'),
+    options: ['An-Nas', 'Al-Falaq', 'Al-Ikhlas', 'Al-Kautsar'],
+    answer: 'Al-Falaq',
+    hint: 'Diawali dengan "Qul a’udzu birabbil falaq".',
+    explanation: 'Surat Al-Falaq artinya Waktu Subuh, berisi doa memohon perlindungan Allah.',
+  },
+  {
+    id: 'sp-4',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/an-nas.mp3'),
+    options: ['Al-Falaq', 'Al-Asr', 'An-Nas', 'Al-Fatihah'],
+    answer: 'An-Nas',
+    hint: 'Surat terakhir dalam Al-Qur’an yang artinya Manusia.',
+    explanation: 'Surat An-Nas terdiri dari 6 ayat dan dibaca untuk memohon perlindungan dari godaan setan.',
+  },
+  {
+    id: 'sp-5',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/al-kautsar.mp3'),
+    options: ['Al-Kautsar', 'Al-Ikhlas', 'Al-Asr', 'Al-Falaq'],
+    answer: 'Al-Kautsar',
+    hint: 'Surat paling pendek di Al-Qur’an, hanya 3 ayat.',
+    explanation: 'Al-Kautsar artinya Nikmat yang Berlimpah. Allah memerintahkan kita shalat dan berkurban.',
+  },
+  {
+    id: 'sp-6',
+    topic: 'surat-pendek',
+    question: 'Dengarkan baik-baik! Bacaan surat apakah ini?',
+    audio: require('../../assets/sounds/surah/al-asr.mp3'),
+    options: ['Al-Kautsar', 'Al-Asr', 'An-Nas', 'Al-Ikhlas'],
+    answer: 'Al-Asr',
+    hint: 'Diawali dengan "Wal ‘asr" yang artinya Demi Masa.',
+    explanation: 'Surat Al-Asr mengingatkan kita agar memanfaatkan waktu dengan iman dan amal sholeh.',
   },
 ];
 

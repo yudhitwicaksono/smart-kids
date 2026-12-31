@@ -88,6 +88,7 @@ const ISLAM_TOPICS: {
   { value: 'malaikat', label: 'Malaikat & Tugasnya', desc: '10 Malaikat Allah', emoji: '🌙' },
   { value: 'doa-harian', label: 'Doa Harian', desc: 'Doa sehari-hari', emoji: '🤲' },
   { value: 'kisah-nabi', label: 'Kisah 25 Nabi', desc: 'Mukjizat & teladan', emoji: '⛵' },
+  { value: 'surat-pendek', label: 'Hafalan Surat Pendek', desc: 'Tebak bacaan surat', emoji: '🎧' },
   { value: 'campuran', label: 'Campuran Semua', desc: 'Semua Topik Islami', emoji: '📖' },
 ];
 

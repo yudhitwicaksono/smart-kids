@@ -26,6 +26,7 @@ import {
 import { InputMode, loadAppData, saveAppData } from '../logic/storage';
 import { STICKERS } from '../data/stickers';
 import { useGameSounds } from '../hooks/useGameSounds';
+import { SurahAudioPlayer } from '../components/SurahAudioPlayer';
 
 const TOTAL_QUESTIONS = 10;
 
@@ -255,6 +256,14 @@ export default function GameScreen() {
               ? currentMath?.questionText
               : currentIslam?.question}
           </Text>
+
+          {subject === 'islam' && currentIslam?.audio && (
+            <SurahAudioPlayer
+              key={currentIslam.id}
+              source={currentIslam.audio}
+              autoPlay={soundEnabled}
+            />
+          )}
 
           {/* Bantuan Visual / Hint */}
           {showHint && (

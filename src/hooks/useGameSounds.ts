@@ -1,32 +1,63 @@
-import { useCallback } from 'react';
-import { useAudioPlayer } from 'expo-audio';
+import { useCallback, useEffect, useRef } from 'react';
+import { AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 
-const correctSource = require('../../assets/sounds/correct.mp3');
-const wrongSource = require('../../assets/sounds/wrong.mp3');
-const winSource = require('../../assets/sounds/win.mp3');
+const correctSource = require('../../assets/sounds/correct.wav');
+const wrongSource = require('../../assets/sounds/wrong.wav');
+const winSource = require('../../assets/sounds/win.wav');
 
 export function useGameSounds(enabled: boolean) {
-  const correctPlayer = useAudioPlayer(correctSource);
-  const wrongPlayer = useAudioPlayer(wrongSource);
-  const winPlayer = useAudioPlayer(winSource);
+  const correctRef = useRef<AudioPlayer | null>(null);
+  const wrongRef = useRef<AudioPlayer | null>(null);
+  const winRef = useRef<AudioPlayer | null>(null);
 
-  const playCorrect = useCallback(() => {
-    if (!enabled) return;
-    correctPlayer.seekTo(0);
-    correctPlayer.play();
-  }, [enabled, correctPlayer]);
+  useEffect(() => {
+    setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
 
-  const playWrong = useCallback(() => {
-    if (!enabled) return;
-    wrongPlayer.seekTo(0);
-    wrongPlayer.play();
-  }, [enabled, wrongPlayer]);
+    const correctPlayer = createAudioPlayer(correctSource);
+    const wrongPlayer = createAudioPlayer(wrongSource);
+    const winPlayer = createAudioPlayer(winSource);
 
-  const playWin = useCallback(() => {
-    if (!enabled) return;
-    winPlayer.seekTo(0);
-    winPlayer.play();
-  }, [enabled, winPlayer]);
+    correctRef.current = correctPlayer;
+    wrongRef.current = wrongPlayer;
+    winRef.current = winPlayer;
+
+    return () => {
+      correctPlayer.remove();
+      wrongPlayer.remove();
+      winPlayer.remove();
+      correctRef.current = null;
+      wrongRef.current = null;
+      winRef.current = null;
+    };
+  }, []);
+
+  const playSound = useCallback(
+    async (player: AudioPlayer | null) => {
+      if (!enabled || !player) return;
+      try {
+        await player.seekTo(0);
+        player.play();
+      } catch (e) {
+        console.warn('Gagal memutar efek suara:', e);
+      }
+    },
+    [enabled]
+  );
+
+  const playCorrect = useCallback(
+    () => playSound(correctRef.current),
+    [playSound]
+  );
+
+  const playWrong = useCallback(
+    () => playSound(wrongRef.current),
+    [playSound]
+  );
+
+  const playWin = useCallback(
+    () => playSound(winRef.current),
+    [playSound]
+  );
 
   return { playCorrect, playWrong, playWin };
 }
